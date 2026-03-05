@@ -76,7 +76,7 @@
     "Session management with auto-session",
     "Smart code completion with nvim-cmp",
     "Treesitter-based syntax highlighting",
-    "Git integration with lazygit and fugitive",
+    "Git integration with lazygit",
     "Harpoon for quick file navigation",
     "Which-key for discoverable keybindings"
   ],
