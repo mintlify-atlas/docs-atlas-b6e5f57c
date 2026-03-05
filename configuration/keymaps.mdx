@@ -1,0 +1,168 @@
+---
+title: 'Keymaps'
+description: 'Complete reference of all keyboard shortcuts and bindings'
+icon: 'keyboard'
+---
+
+Magictt provides a comprehensive set of keybindings for efficient Neovim navigation and editing. All keymaps are configured in `lua/magictt/core/keymaps.lua`.
+
+## Leader Key
+
+The leader key is set to **Space**:
+
+```lua
+vim.g.mapleader = " "
+```
+
+All keybindings that start with `<leader>` use the space bar as the prefix.
+
+## General Keymaps
+
+### Insert Mode
+
+| Keymap | Action | Description |
+|--------|--------|-------------|
+| `jk` | `<ESC>` | Exit insert mode (alternative to ESC) |
+
+### File Navigation & UI
+
+| Keymap | Action | Description |
+|--------|--------|-------------|
+| `<leader>pv` | `:Ex` | Open file explorer (netrw) |
+| `<leader>mm` | `:Mason` | Open Mason package manager |
+| `<leader>ln` | `:Lazy` | Open Lazy plugin manager |
+
+### Search
+
+| Keymap | Action | Description |
+|--------|--------|-------------|
+| `<leader>nh` | `:nohl` | Clear search highlights |
+
+### Number Operations
+
+| Keymap | Action | Description |
+|--------|--------|-------------|
+| `<leader>+` | `<C-a>` | Increment number under cursor |
+| `<leader>-` | `<C-x>` | Decrement number under cursor |
+
+## Window Management
+
+Efficiently manage split windows:
+
+| Keymap | Action | Description |
+|--------|--------|-------------|
+| `<leader>sv` | `<C-w>v` | Split window vertically |
+| `<leader>sh` | `<C-w>s` | Split window horizontally |
+| `<leader>se` | `<C-w>=` | Make splits equal size |
+| `<leader>sx` | `:close` | Close current split |
+
+<Tip>
+Combine window splits with the built-in window navigation commands (`<C-w>h/j/k/l`) to move between splits efficiently.
+</Tip>
+
+## Tab Management
+
+Manage tabs for organizing multiple buffers:
+
+| Keymap | Action | Description |
+|--------|--------|-------------|
+| `<leader>to` | `:tabnew` | Open new tab |
+| `<leader>tx` | `:tabclose` | Close current tab |
+| `<leader>tn` | `:tabn` | Go to next tab |
+| `<leader>tp` | `:tabp` | Go to previous tab |
+| `<leader>tf` | `:tabnew %` | Open current buffer in new tab |
+
+## LSP Keymaps
+
+These keymaps are automatically configured when an LSP server attaches to a buffer. They are defined in `lua/magictt/lsp.lua`.
+
+### Code Navigation
+
+| Keymap | Action | Description |
+|--------|--------|-------------|
+| `gR` | Telescope LSP references | Show all references to symbol under cursor |
+| `gD` | Go to declaration | Jump to declaration |
+| `gd` | Go to definition | Jump to definition |
+| `gi` | Telescope LSP implementations | Show all implementations |
+| `gt` | Telescope LSP type definitions | Show type definitions |
+
+### Code Actions & Refactoring
+
+| Keymap | Modes | Action | Description |
+|--------|-------|--------|-------------|
+| `<leader>ca` | Normal, Visual | Code action | Show available code actions |
+| `<leader>rn` | Normal | Rename | Smart rename symbol |
+
+### Diagnostics
+
+| Keymap | Action | Description |
+|--------|--------|-------------|
+| `<leader>D` | Telescope diagnostics | Show all diagnostics for current buffer |
+| `<leader>d` | Open float | Show diagnostics for current line |
+| `[d` | Jump to previous | Go to previous diagnostic |
+| `]d` | Jump to next | Go to next diagnostic |
+
+### Documentation
+
+| Keymap | Action | Description |
+|--------|--------|-------------|
+| `K` | Hover | Show documentation for symbol under cursor |
+
+### LSP Control
+
+| Keymap | Action | Description |
+|--------|--------|-------------|
+| `<leader>rs` | `:LspRestart` | Restart LSP server |
+
+<Note>
+LSP keymaps are only available in buffers where an LSP server is attached. For example, `gd` (go to definition) will only work in files with language server support.
+</Note>
+
+## Keymap Categories Summary
+
+<CardGroup cols={2}>
+  <Card title="General" icon="star">
+    Basic editing, navigation, and UI controls
+  </Card>
+  <Card title="Window Management" icon="window-maximize">
+    Create, resize, and navigate split windows
+  </Card>
+  <Card title="Tab Management" icon="folder-tree">
+    Organize work across multiple tabs
+  </Card>
+  <Card title="LSP Features" icon="code">
+    Code intelligence, navigation, and refactoring
+  </Card>
+</CardGroup>
+
+## Customizing Keymaps
+
+To add your own keymaps, edit `lua/magictt/core/keymaps.lua`:
+
+```lua
+local keymap = vim.keymap
+
+-- Example: Add a custom keymap
+keymap.set("n", "<leader>w", ":w<CR>", { desc = "Save file" })
+```
+
+**Keymap function signature:**
+```lua
+keymap.set(mode, lhs, rhs, opts)
+```
+
+- **mode**: "n" (normal), "i" (insert), "v" (visual), or {"n", "v"} for multiple
+- **lhs**: The key combination to trigger
+- **rhs**: The action to perform
+- **opts**: Options table (include `desc` for documentation)
+
+## Related Configuration
+
+<CardGroup cols={2}>
+  <Card title="Vim Options" icon="sliders" href="/configuration/options">
+    Core Vim settings and behavior
+  </Card>
+  <Card title="LSP Setup" icon="code" href="/configuration/lsp-setup">
+    Language server configuration
+  </Card>
+</CardGroup>

@@ -1,0 +1,361 @@
+---
+title: Plugin Overview
+description: Complete overview of all plugins included in Magictt Neovim configuration
+---
+
+Magictt includes 44+ carefully selected plugins that enhance your Neovim experience. These plugins are organized into several categories to provide a complete development environment.
+
+## All Installed Plugins
+
+The following plugins are managed by [lazy.nvim](https://github.com/folke/lazy.nvim) and locked to specific versions in `lazy-lock.json`.
+
+<CardGroup cols={2}>
+  <Card title="UI Enhancements" icon="palette" href="/plugins/ui-enhancements">
+    Dashboard, statusline, bufferline, colorscheme, and visual improvements
+  </Card>
+  
+  <Card title="Editor Features" icon="pen-to-square" href="/plugins/editor-features">
+    Commenting, autopairs, surround, substitute, and productivity tools
+  </Card>
+  
+  <Card title="LSP & Completion" icon="code" href="/plugins/lsp-completion">
+    Language server protocol, autocompletion, and code intelligence
+  </Card>
+  
+  <Card title="File Navigation" icon="compass" href="/plugins/file-navigation">
+    Telescope fuzzy finder, file tree, and Harpoon quick navigation
+  </Card>
+  
+  <Card title="Git Integration" icon="git-alt" href="/plugins/git-integration">
+    LazyGit interface and git-related workflow enhancements
+  </Card>
+</CardGroup>
+
+## Plugin Categories
+
+### UI & Visual
+
+<AccordionGroup>
+  <Accordion title="alpha-nvim - Startup Dashboard">
+    Custom dashboard displayed when launching Neovim with quick access to common actions.
+    - **Repository**: goolord/alpha-nvim
+    - **Purpose**: Startup screen with shortcuts
+  </Accordion>
+  
+  <Accordion title="lualine.nvim - Statusline">
+    Fast and customizable statusline with mode indicators and system information.
+    - **Repository**: nvim-lualine/lualine.nvim
+    - **Features**: Custom theme, lazy plugin update indicator
+  </Accordion>
+  
+  <Accordion title="bufferline.nvim - Tab Bar">
+    Buffer and tab management in a visual tab bar at the top.
+    - **Repository**: akinsho/bufferline.nvim
+    - **Mode**: Configured for tab display
+  </Accordion>
+  
+  <Accordion title="rose-pine - Colorscheme">
+    Beautiful Soho vibes colorscheme with transparent background support.
+    - **Repository**: rose-pine/neovim
+    - **Variant**: Moon with transparency enabled
+  </Accordion>
+  
+  <Accordion title="indent-blankline.nvim - Indentation Guides">
+    Visual indentation guides to improve code readability.
+    - **Repository**: lukas-reineke/indent-blankline.nvim
+    - **Character**: ┊
+  </Accordion>
+  
+  <Accordion title="dressing.nvim - UI Improvements">
+    Better default UI for select and input prompts.
+    - **Repository**: stevearc/dressing.nvim
+    - **Purpose**: Enhanced vim.ui interfaces
+  </Accordion>
+  
+  <Accordion title="nvim-web-devicons - File Icons">
+    Provides file type icons for various plugins.
+    - **Repository**: nvim-tree/nvim-web-devicons
+    - **Used by**: lualine, bufferline, nvim-tree, telescope, trouble
+  </Accordion>
+</AccordionGroup>
+
+### Editor Features
+
+<AccordionGroup>
+  <Accordion title="Comment.nvim - Code Commenting">
+    Smart commenting that understands multiple languages and contexts.
+    - **Repository**: numToStr/Comment.nvim
+    - **Features**: Context-aware commenting for JSX/TSX
+  </Accordion>
+  
+  <Accordion title="nvim-autopairs - Auto Pairs">
+    Automatically insert matching brackets, quotes, and parentheses.
+    - **Repository**: windwp/nvim-autopairs
+    - **Features**: Treesitter integration, cmp integration
+  </Accordion>
+  
+  <Accordion title="nvim-surround - Surround Text">
+    Add, delete, and change surrounding characters with ease.
+    - **Repository**: kylechui/nvim-surround
+    - **Operations**: Add, delete, change surrounds
+  </Accordion>
+  
+  <Accordion title="substitute.nvim - Quick Substitution">
+    Operator for quick text substitution without using registers.
+    - **Repository**: gbprod/substitute.nvim
+    - **Keybindings**: s, ss, S for various substitute operations
+  </Accordion>
+  
+  <Accordion title="which-key.nvim - Keybinding Helper">
+    Display available keybindings in a popup window.
+    - **Repository**: folke/which-key.nvim
+    - **Timeout**: 500ms
+  </Accordion>
+  
+  <Accordion title="todo-comments.nvim - TODO Highlighting">
+    Highlight and search for TODO, HACK, BUG, and other comment annotations.
+    - **Repository**: folke/todo-comments.nvim
+    - **Navigation**: ]t and [t for next/previous todo
+  </Accordion>
+  
+  <Accordion title="trouble.nvim - Diagnostic List">
+    Pretty list for diagnostics, references, quickfix, and location lists.
+    - **Repository**: folke/trouble.nvim
+    - **Keybindings**: `<leader>xw`, `<leader>xd`, `<leader>xq`, `<leader>xl`, `<leader>xt`
+  </Accordion>
+  
+  <Accordion title="vim-maximizer - Split Maximizer">
+    Toggle maximizing the current split window.
+    - **Repository**: szw/vim-maximizer
+    - **Keybinding**: `<leader>sm`
+  </Accordion>
+  
+  <Accordion title="vim-tmux-navigator - Tmux Integration">
+    Seamless navigation between Neovim and tmux panes.
+    - **Repository**: christoomey/vim-tmux-navigator
+    - **Purpose**: Unified window navigation
+  </Accordion>
+  
+  <Accordion title="markview.nvim - Markdown Rendering">
+    Enhanced markdown viewing experience with live rendering.
+    - **Repository**: OXY2DEV/markview.nvim
+    - **Purpose**: Beautiful markdown preview
+  </Accordion>
+</AccordionGroup>
+
+### LSP & Completion
+
+<AccordionGroup>
+  <Accordion title="nvim-lspconfig - LSP Configuration">
+    Official configurations for Neovim's built-in LSP client.
+    - **Repository**: neovim/nvim-lspconfig
+    - **Purpose**: LSP server configurations
+  </Accordion>
+  
+  <Accordion title="mason.nvim - LSP Installer">
+    Portable package manager for LSP servers, formatters, and linters.
+    - **Repository**: williamboman/mason.nvim
+    - **UI**: Custom icons for install status
+  </Accordion>
+  
+  <Accordion title="mason-lspconfig.nvim - Mason LSP Bridge">
+    Bridges mason.nvim with nvim-lspconfig for automatic server setup.
+    - **Repository**: williamboman/mason-lspconfig.nvim
+    - **Auto-installs**: ts_ls, html, cssls, tailwindcss, svelte, lua_ls, graphql, emmet_ls, prismals, pyright, eslint
+  </Accordion>
+  
+  <Accordion title="mason-tool-installer.nvim - Tool Installer">
+    Automatically install formatters and linters with Mason.
+    - **Repository**: WhoIsSethDaniel/mason-tool-installer.nvim
+    - **Tools**: prettier, stylua, isort, black, pylint, eslint_d
+  </Accordion>
+  
+  <Accordion title="nvim-cmp - Completion Engine">
+    Powerful autocompletion plugin for Neovim.
+    - **Repository**: hrsh7th/nvim-cmp
+    - **Features**: Multiple sources, snippet support, LSP integration
+  </Accordion>
+  
+  <Accordion title="cmp-nvim-lsp - LSP Completion Source">
+    LSP completion source for nvim-cmp.
+    - **Repository**: hrsh7th/cmp-nvim-lsp
+    - **Purpose**: Provides LSP completions to cmp
+  </Accordion>
+  
+  <Accordion title="cmp-buffer - Buffer Source">
+    Completion source for text in current buffer.
+    - **Repository**: hrsh7th/cmp-buffer
+    - **Purpose**: Buffer text completions
+  </Accordion>
+  
+  <Accordion title="cmp-path - Path Source">
+    Completion source for filesystem paths.
+    - **Repository**: hrsh7th/cmp-path
+    - **Purpose**: File path completions
+  </Accordion>
+  
+  <Accordion title="LuaSnip - Snippet Engine">
+    Modern snippet engine written in Lua.
+    - **Repository**: L3MON4D3/LuaSnip
+    - **Version**: v2.*
+  </Accordion>
+  
+  <Accordion title="cmp_luasnip - LuaSnip Source">
+    LuaSnip completion source for nvim-cmp.
+    - **Repository**: saadparwaiz1/cmp_luasnip
+    - **Purpose**: Snippet completions
+  </Accordion>
+  
+  <Accordion title="friendly-snippets - Snippet Collection">
+    Collection of useful snippets for multiple languages.
+    - **Repository**: rafamadriz/friendly-snippets
+    - **Format**: VSCode-style snippets
+  </Accordion>
+  
+  <Accordion title="lspkind.nvim - Completion Icons">
+    VSCode-like pictograms for completion items.
+    - **Repository**: onsails/lspkind.nvim
+    - **Format**: symbol_text mode
+  </Accordion>
+  
+  <Accordion title="lazydev.nvim - Lua Development">
+    Faster Lua development for Neovim configuration.
+    - **Repository**: folke/lazydev.nvim
+    - **Purpose**: Better Lua LSP for Neovim APIs
+  </Accordion>
+  
+  <Accordion title="nvim-lsp-file-operations - File Operations">
+    LSP integration for file operations in nvim-tree.
+    - **Repository**: antosha417/nvim-lsp-file-operations
+    - **Purpose**: Notify LSP of file moves/renames
+  </Accordion>
+</AccordionGroup>
+
+### Code Quality
+
+<AccordionGroup>
+  <Accordion title="conform.nvim - Formatting">
+    Lightweight yet powerful formatter plugin.
+    - **Repository**: stevearc/conform.nvim
+    - **Auto-format**: On save for JS, TS, HTML, CSS, Svelte, JSON
+    - **Formatter**: Prettier for web languages
+  </Accordion>
+  
+  <Accordion title="nvim-treesitter - Syntax Parsing">
+    Advanced syntax highlighting using tree-sitter parsers.
+    - **Repository**: nvim-treesitter/nvim-treesitter
+    - **Parsers**: 20+ languages including JS, TS, Python, Lua, HTML, CSS
+  </Accordion>
+  
+  <Accordion title="nvim-ts-autotag - Auto Tag">
+    Automatically close and rename HTML/JSX tags.
+    - **Repository**: windwp/nvim-ts-autotag
+    - **Works with**: HTML, JSX, TSX, Vue, Svelte
+  </Accordion>
+  
+  <Accordion title="nvim-ts-context-commentstring - Context Comments">
+    Set commentstring based on cursor location in file.
+    - **Repository**: JoosepAlviste/nvim-ts-context-commentstring
+    - **Purpose**: Smart commenting in JSX/TSX files
+  </Accordion>
+</AccordionGroup>
+
+### File Navigation
+
+<AccordionGroup>
+  <Accordion title="telescope.nvim - Fuzzy Finder">
+    Highly extendable fuzzy finder for files, text, and more.
+    - **Repository**: nvim-telescope/telescope.nvim
+    - **Branch**: 0.1.x
+    - **Extensions**: fzf-native
+  </Accordion>
+  
+  <Accordion title="telescope-fzf-native.nvim - FZF Integration">
+    FZF sorter for telescope written in C for better performance.
+    - **Repository**: nvim-telescope/telescope-fzf-native.nvim
+    - **Build**: Requires make
+  </Accordion>
+  
+  <Accordion title="nvim-tree.lua - File Explorer">
+    File explorer tree with git integration.
+    - **Repository**: nvim-tree/nvim-tree.lua
+    - **Width**: 35 columns
+    - **Features**: Relative numbers, indent markers, git status
+  </Accordion>
+  
+  <Accordion title="harpoon - Quick File Navigation">
+    Quick navigation between important files in your project.
+    - **Repository**: ThePrimeagen/harpoon
+    - **Branch**: harpoon2
+    - **Keybindings**: `<leader>ha` to add, `<C-e>` for menu, `<C-p>`/`<C-n>` to navigate
+  </Accordion>
+</AccordionGroup>
+
+### Git Integration
+
+<AccordionGroup>
+  <Accordion title="lazygit.nvim - LazyGit Integration">
+    Terminal UI for git commands integrated into Neovim.
+    - **Repository**: kdheepak/lazygit.nvim
+    - **Keybinding**: `<leader>ll`
+    - **Commands**: LazyGit, LazyGitCurrentFile, LazyGitFilter
+  </Accordion>
+</AccordionGroup>
+
+### Session & Workflow
+
+<AccordionGroup>
+  <Accordion title="auto-session - Session Management">
+    Automatically save and restore editor sessions per directory.
+    - **Repository**: rmagatti/auto-session
+    - **Auto-restore**: Disabled by default
+    - **Keybindings**: `<leader>wr` (restore), `<leader>ws` (save)
+  </Accordion>
+  
+  <Accordion title="plenary.nvim - Utility Library">
+    Lua utility functions used by many plugins.
+    - **Repository**: nvim-lua/plenary.nvim
+    - **Used by**: telescope, harpoon, todo-comments, lazygit, auto-session
+  </Accordion>
+</AccordionGroup>
+
+## Plugin Management
+
+All plugins are managed by **lazy.nvim**, which provides:
+
+- Lazy loading for faster startup times
+- Lock file (`lazy-lock.json`) for reproducible installations
+- Easy plugin updates with `:Lazy update`
+- Plugin profiling with `:Lazy profile`
+
+### Common Plugin Commands
+
+```vim
+:Lazy          " Open lazy.nvim UI
+:Lazy update   " Update all plugins
+:Lazy sync     " Sync plugins with configuration
+:Lazy clean    " Remove unused plugins
+:Lazy profile  " Profile startup time
+```
+
+## Next Steps
+
+Explore the detailed documentation for each plugin category:
+
+<CardGroup cols={2}>
+  <Card title="UI Enhancements" icon="palette" href="/plugins/ui-enhancements">
+    Learn about visual customizations
+  </Card>
+  
+  <Card title="Editor Features" icon="pen-to-square" href="/plugins/editor-features">
+    Master productivity tools
+  </Card>
+  
+  <Card title="LSP & Completion" icon="code" href="/plugins/lsp-completion">
+    Configure code intelligence
+  </Card>
+  
+  <Card title="File Navigation" icon="compass" href="/plugins/file-navigation">
+    Navigate efficiently
+  </Card>
+</CardGroup>

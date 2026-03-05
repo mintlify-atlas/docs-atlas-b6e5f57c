@@ -1,0 +1,439 @@
+---
+title: LSP Servers
+description: Learn how to add and configure language servers in your Magictt Neovim configuration
+---
+
+Magictt uses [Mason](https://github.com/williamboman/mason.nvim) to manage LSP servers, formatters, and linters. All language servers are configured in `lua/magictt/plugins/lsp/mason.lua`.
+
+## Current Configuration
+
+The LSP configuration is split into two main sections:
+
+### 1. Language Servers (mason.lua:1-35)
+
+```lua
+return {
+  {
+    "williamboman/mason-lspconfig.nvim",
+    opts = {
+      ensure_installed = {
+        "ts_ls",      -- TypeScript
+        "html",       -- HTML
+        "cssls",      -- CSS
+        "tailwindcss",-- Tailwind CSS
+        "svelte",     -- Svelte
+        "lua_ls",     -- Lua
+        "graphql",    -- GraphQL
+        "emmet_ls",   -- Emmet
+        "prismals",   -- Prisma
+        "pyright",    -- Python
+        "eslint",     -- ESLint
+      },
+    },
+  },
+}
+```
+
+### 2. Formatters and Linters (mason.lua:36-51)
+
+```lua
+{
+  "WhoIsSethDaniel/mason-tool-installer.nvim",
+  opts = {
+    ensure_installed = {
+      "prettier",  -- prettier formatter
+      "stylua",    -- lua formatter
+      "isort",     -- python formatter
+      "black",     -- python formatter
+      "pylint",    -- python linter
+      "eslint_d",  -- eslint daemon
+    },
+  },
+}
+```
+
+## Adding a New Language Server
+
+<Steps>
+  <Step title="Find the LSP server name">
+    Visit [Mason's LSP server list](https://github.com/williamboman/mason-lspconfig.nvim/blob/main/doc/server-mapping.md) or run:
+
+    ```vim
+    :Mason
+    ```
+
+    Then search for your language (press `/` and type the language name).
+
+    Common examples:
+    - Rust: `rust_analyzer`
+    - Go: `gopls`
+    - C/C++: `clangd`
+    - Java: `jdtls`
+    - Ruby: `solargraph`
+    - PHP: `intelephense`
+  </Step>
+
+  <Step title="Open mason.lua">
+    Open the Mason configuration file:
+
+    ```bash
+    nvim lua/magictt/plugins/lsp/mason.lua
+    ```
+  </Step>
+
+  <Step title="Add the server to ensure_installed">
+    Add your language server to the `ensure_installed` table:
+
+    ```lua
+    opts = {
+      ensure_installed = {
+        "ts_ls",
+        "html",
+        "cssls",
+        "tailwindcss",
+        "svelte",
+        "lua_ls",
+        "graphql",
+        "emmet_ls",
+        "prismals",
+        "pyright",
+        "eslint",
+        "rust_analyzer", -- Add Rust support
+        "gopls",         -- Add Go support
+      },
+    },
+    ```
+  </Step>
+
+  <Step title="Restart and sync">
+    Save the file and restart Neovim. Mason will automatically install the new language server.
+
+    Or run manually:
+
+    ```vim
+    :MasonInstall rust_analyzer gopls
+    ```
+
+    Verify installation:
+
+    ```vim
+    :Mason
+    ```
+  </Step>
+</Steps>
+
+## Adding Formatters and Linters
+
+To add formatters or linters for your language:
+
+<Steps>
+  <Step title="Find the tool name">
+    Open Mason to browse available tools:
+
+    ```vim
+    :Mason
+    ```
+
+    Filter by category:
+    - Press `2` for Formatters
+    - Press `3` for Linters
+  </Step>
+
+  <Step title="Add to mason-tool-installer">
+    Add the tool to the second section of `mason.lua`:
+
+    ```lua
+    {
+      "WhoIsSethDaniel/mason-tool-installer.nvim",
+      opts = {
+        ensure_installed = {
+          "prettier",
+          "stylua",
+          "isort",
+          "black",
+          "pylint",
+          "eslint_d",
+          "rustfmt",     -- Rust formatter
+          "gofumpt",     -- Go formatter
+          "golines",     -- Go formatter
+        },
+      },
+    }
+    ```
+  </Step>
+
+  <Step title="Configure the formatter">
+    Formatters are configured in `lua/magictt/plugins/conform.lua`. Add your formatter configuration there if needed.
+  </Step>
+</Steps>
+
+## Real-World Example: Adding Rust Support
+
+Here's a complete example of adding Rust language support:
+
+<Steps>
+  <Step title="Add rust_analyzer">
+    Edit `lua/magictt/plugins/lsp/mason.lua`:
+
+    ```lua
+    ensure_installed = {
+      -- ... existing servers
+      "rust_analyzer",
+    },
+    ```
+  </Step>
+
+  <Step title="Add Rust formatters">
+    Add Rust formatting tools:
+
+    ```lua
+    ensure_installed = {
+      -- ... existing tools
+      "rustfmt",
+    },
+    ```
+  </Step>
+
+  <Step title="Restart Neovim">
+    Restart Neovim and open a Rust file (`.rs`). The LSP should automatically attach and provide:
+    - Code completion
+    - Diagnostics
+    - Go to definition
+    - Hover documentation
+    - And more!
+  </Step>
+</Steps>
+
+## Real-World Example: Adding Go Support
+
+<Steps>
+  <Step title="Add gopls">
+    ```lua
+    ensure_installed = {
+      -- ... existing servers
+      "gopls",
+    },
+    ```
+  </Step>
+
+  <Step title="Add Go formatters">
+    ```lua
+    ensure_installed = {
+      -- ... existing tools
+      "gofumpt",
+      "goimports",
+      "golines",
+    },
+    ```
+  </Step>
+
+  <Step title="Test Go support">
+    Open a Go file and verify LSP features work.
+  </Step>
+</Steps>
+
+## LSP Configuration Structure
+
+The LSP setup follows this structure:
+
+```
+lua/magictt/plugins/lsp/
+├── mason.lua       # Language servers and tools installation
+└── lsp.lua         # LSP configuration and capabilities
+```
+
+### mason.lua (Installation)
+
+Defines **which** servers and tools to install.
+
+### lsp.lua (Configuration)
+
+Defines **how** LSP servers behave (keybindings, autocompletion capabilities, etc.).
+
+## Advanced: Per-Language Configuration
+
+For language-specific LSP configuration, you can modify `lua/magictt/plugins/lsp/lsp.lua`.
+
+### Current Auto-Format Configuration (lsp.lua:18-24)
+
+```lua
+-- Auto-format on save for web files
+vim.api.nvim_create_autocmd("BufWritePre", {
+  pattern = { "*.js", "*.ts" },
+  callback = function()
+    vim.lsp.buf.format({ async = true })
+  end,
+})
+```
+
+### Adding Custom Language Configuration
+
+To add custom configuration for a specific language server:
+
+```lua
+config = function()
+  local lspconfig = require("lspconfig")
+  local cmp_nvim_lsp = require("cmp_nvim_lsp")
+  local capabilities = cmp_nvim_lsp.default_capabilities()
+
+  -- Rust-specific configuration
+  lspconfig.rust_analyzer.setup({
+    capabilities = capabilities,
+    settings = {
+      ["rust-analyzer"] = {
+        cargo = {
+          allFeatures = true,
+        },
+        checkOnSave = {
+          command = "clippy",
+        },
+      },
+    },
+  })
+
+  -- Go-specific configuration
+  lspconfig.gopls.setup({
+    capabilities = capabilities,
+    settings = {
+      gopls = {
+        analyses = {
+          unusedparams = true,
+        },
+        staticcheck = true,
+      },
+    },
+  })
+end,
+```
+
+## LSP Server Settings
+
+Each language server has its own settings. Find documentation for your server:
+
+- [nvim-lspconfig server configurations](https://github.com/neovim/nvim-lspconfig/blob/master/doc/server_configurations.md)
+
+### Example: TypeScript Settings
+
+```lua
+lspconfig.ts_ls.setup({
+  capabilities = capabilities,
+  settings = {
+    typescript = {
+      inlayHints = {
+        includeInlayParameterNameHints = "all",
+        includeInlayFunctionParameterTypeHints = true,
+      },
+    },
+  },
+})
+```
+
+### Example: Lua Settings
+
+```lua
+lspconfig.lua_ls.setup({
+  capabilities = capabilities,
+  settings = {
+    Lua = {
+      diagnostics = {
+        globals = { "vim" }, -- Recognize 'vim' global
+      },
+      workspace = {
+        library = vim.api.nvim_get_runtime_file("", true),
+        checkThirdParty = false,
+      },
+    },
+  },
+})
+```
+
+## Managing Installed Servers
+
+### Mason UI Commands
+
+- `:Mason` or `<leader>mm` - Open Mason panel
+- `:MasonInstall <package>` - Install a package
+- `:MasonUninstall <package>` - Uninstall a package
+- `:MasonUpdate` - Update all packages
+- `:MasonLog` - View installation logs
+
+### Within the Mason UI
+
+- `i` - Install package under cursor
+- `u` - Uninstall package under cursor
+- `U` - Update package under cursor
+- `/` - Search packages
+- `X` - Uninstall all packages
+
+## Troubleshooting
+
+### LSP Not Attaching
+
+1. **Check if server is installed:**
+   ```vim
+   :Mason
+   ```
+
+2. **Check LSP status:**
+   ```vim
+   :LspInfo
+   ```
+
+3. **Restart LSP:**
+   ```vim
+   :LspRestart
+   ```
+
+### Installation Failures
+
+1. **Check Mason log:**
+   ```vim
+   :MasonLog
+   ```
+
+2. **Check dependencies:** Some servers require external dependencies (Node.js, Python, etc.)
+
+3. **Manual installation:**
+   ```vim
+   :MasonInstall <server-name>
+   ```
+
+### Server Not Working Correctly
+
+1. **Check health:**
+   ```vim
+   :checkhealth mason
+   :checkhealth lsp
+   ```
+
+2. **Verify file type:** Ensure Neovim detects the correct file type:
+   ```vim
+   :set filetype?
+   ```
+
+3. **Review server settings:** Check the server's documentation for required configuration.
+
+## Best Practices
+
+1. **Only install what you need:** Don't install every available LSP server
+2. **Use mason-tool-installer:** Automatically installs tools on startup
+3. **Keep servers updated:** Run `:MasonUpdate` periodically
+4. **Check compatibility:** Ensure your OS supports the LSP server
+5. **Read documentation:** Each server has unique features and settings
+6. **Configure per-project:** Use project-local settings when needed
+
+## Common Language Servers
+
+| Language | LSP Server | Formatter | Linter |
+|----------|------------|-----------|--------|
+| TypeScript/JavaScript | `ts_ls` | `prettier` | `eslint_d` |
+| Python | `pyright` | `black`, `isort` | `pylint` |
+| Rust | `rust_analyzer` | `rustfmt` | Built-in |
+| Go | `gopls` | `gofumpt` | `golangci-lint` |
+| C/C++ | `clangd` | `clang-format` | `cpplint` |
+| Lua | `lua_ls` | `stylua` | `luacheck` |
+| HTML | `html` | `prettier` | - |
+| CSS | `cssls` | `prettier` | `stylelint` |
+| JSON | `jsonls` | `prettier` | - |
+| YAML | `yamlls` | `prettier` | - |
+| Markdown | `marksman` | `prettier` | `markdownlint` |

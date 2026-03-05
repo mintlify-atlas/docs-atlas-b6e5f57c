@@ -1,97 +1,71 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
+title: "Magictt Neovim Config"
+description: "A modern, feature-rich Neovim configuration with LSP support, fuzzy finding, and a beautiful UI"
 ---
 
-## Setting up
+<Note>
+  This configuration is built with [lazy.nvim](https://github.com/folke/lazy.nvim) for fast startup times and uses the beautiful [Rose Pine](https://rosepinetheme.com/) colorscheme.
+</Note>
 
-Get your documentation site up and running in minutes.
+## Key Features
 
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
+Transform your Neovim into a powerful IDE with this carefully crafted configuration.
 
-## Make it yours
-
-Design a docs site that looks great and empowers your users.
-
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
+<CardGroup cols={2}>
+  <Card title="LSP Support" icon="code" href="/configuration/lsp-setup">
+    Built-in Language Server Protocol support for 10+ languages including TypeScript, Python, Lua, and more
   </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
+  <Card title="Fuzzy Finding" icon="magnifying-glass" href="/reference/telescope">
+    Lightning-fast file and text search with Telescope and fzf-native integration
   </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
+  <Card title="Smart Completion" icon="sparkles" href="/plugins/lsp-completion">
+    Intelligent code completion with nvim-cmp, snippets, and LSP integration
   </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
+  <Card title="Beautiful UI" icon="palette" href="/plugins/ui-enhancements">
+    Elegant interface with Rose Pine theme, lualine status bar, and bufferline tabs
   </Card>
-</Columns>
+  <Card title="File Explorer" icon="folder-tree" href="/reference/nvim-tree">
+    Powerful file navigation with nvim-tree and git status indicators
+  </Card>
+  <Card title="Git Integration" icon="git" href="/plugins/git-integration">
+    Seamless git workflow with lazygit, todo-comments, and diff highlighting
+  </Card>
+</CardGroup>
 
-## Create beautiful pages
+## Quick Start
 
-Everything you need to create world-class documentation.
+Get up and running in minutes.
 
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
+<CardGroup cols={2}>
+  <Card title="Installation" icon="download" href="/installation">
+    Install the configuration and all dependencies
   </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
+  <Card title="Quick Start Guide" icon="rocket" href="/quickstart">
+    Learn the essential keybindings and workflows
   </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
+  <Card title="Core Keymaps" icon="keyboard" href="/configuration/keymaps">
+    Discover all available keyboard shortcuts
   </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
+  <Card title="Plugin Overview" icon="puzzle-piece" href="/plugins/overview">
+    Explore the 25+ included plugins
   </Card>
-</Columns>
+</CardGroup>
 
-## Need inspiration?
+## Customization
 
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+Make it your own.
+
+<CardGroup cols={2}>
+  <Card title="Add Plugins" icon="plus" href="/customization/adding-plugins">
+    Extend functionality with new plugins
+  </Card>
+  <Card title="Custom Keymaps" icon="sliders" href="/customization/custom-keymaps">
+    Create your own keyboard shortcuts
+  </Card>
+  <Card title="Change Colorscheme" icon="droplet" href="/customization/colorscheme">
+    Switch to a different color theme
+  </Card>
+  <Card title="Configure LSP" icon="server" href="/customization/lsp-servers">
+    Add support for more languages
+  </Card>
+</CardGroup>
