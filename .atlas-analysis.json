@@ -1,0 +1,95 @@
+{
+  "projectType": "general",
+  "projectName": "Magictt Neovim Config",
+  "projectDescription": "A modern, feature-rich Neovim configuration with LSP support, fuzzy finding, and a beautiful UI powered by lazy.nvim.",
+  "theme": "palm",
+  "primaryColor": "#c4a7e7",
+  "lightColor": "#ebbcba",
+  "darkColor": "#9ccfd8",
+  "navigation": {
+    "groups": [
+      {
+        "group": "Get Started",
+        "pages": [
+          "introduction",
+          "installation",
+          "quickstart"
+        ]
+      },
+      {
+        "group": "Core Configuration",
+        "pages": [
+          "configuration/options",
+          "configuration/keymaps",
+          "configuration/lsp-setup"
+        ]
+      },
+      {
+        "group": "Plugins",
+        "pages": [
+          "plugins/overview",
+          "plugins/ui-enhancements",
+          "plugins/editor-features",
+          "plugins/lsp-completion",
+          "plugins/file-navigation",
+          "plugins/git-integration"
+        ]
+      },
+      {
+        "group": "Plugin Reference",
+        "pages": [
+          "reference/alpha",
+          "reference/telescope",
+          "reference/nvim-tree",
+          "reference/harpoon",
+          "reference/treesitter",
+          "reference/mason",
+          "reference/lualine",
+          "reference/bufferline",
+          "reference/lazygit",
+          "reference/which-key"
+        ]
+      },
+      {
+        "group": "Customization",
+        "pages": [
+          "customization/adding-plugins",
+          "customization/custom-keymaps",
+          "customization/colorscheme",
+          "customization/lsp-servers"
+        ]
+      },
+      {
+        "group": "Troubleshooting",
+        "pages": [
+          "troubleshooting/common-issues",
+          "troubleshooting/faq"
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "LSP support for 10+ languages with Mason",
+    "Fuzzy finding with Telescope and fzf-native",
+    "File explorer with nvim-tree and integrated git status",
+    "Beautiful UI with Rose Pine colorscheme and transparency",
+    "Session management with auto-session",
+    "Smart code completion with nvim-cmp",
+    "Treesitter-based syntax highlighting",
+    "Git integration with lazygit and fugitive",
+    "Harpoon for quick file navigation",
+    "Which-key for discoverable keybindings"
+  ],
+  "publicApiSurface": [
+    "<leader>ee - Toggle file explorer",
+    "<leader>ff - Find files",
+    "<leader>fs - Find string",
+    "<leader>pv - Open netrw explorer",
+    "<leader>mm - Open Mason",
+    "<leader>ln - Open Lazy",
+    "<leader>sv - Split vertically",
+    "<leader>sh - Split horizontally",
+    "jk - Exit insert mode",
+    "<leader>nh - Clear search highlights"
+  ]
+}
